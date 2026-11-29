@@ -1,10 +1,10 @@
 class Model {
-  int id;
+  int? id;
   String name;
   int page;
   bool isFavorite;
 
-  Model({this.id, this.name, this.page, this.isFavorite = false});
+  Model({this.id, required this.name, required this.page, this.isFavorite = false});
 
   Map<String, dynamic> toMap() {
     var map = <String, dynamic>{
@@ -15,9 +15,9 @@ class Model {
     return map;
   }
 
-  Model.fromMap(Map<String, dynamic> map) {
-    id = map['id'];
-    name = map['name'];
-    page = map['page'];
-  }
+  Model.fromMap(Map<String, dynamic> map)
+      : id = map['id'] as int?,
+        name = map['name'] as String,
+        page = map['page'] as int,
+        isFavorite = false;
 }

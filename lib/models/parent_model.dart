@@ -6,5 +6,9 @@ class ParentModel {
   bool isExpand;
   List<Model> models;
 
-  ParentModel({this.id, this.name, this.models, this.isExpand = false});
+  ParentModel(
+      {required this.id,
+      required this.name,
+      required this.models,
+      this.isExpand = false});
 }

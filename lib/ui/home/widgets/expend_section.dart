@@ -4,7 +4,7 @@ import 'package:flutter_svg/svg.dart';
 
 // ignore: must_be_immutable
 class ExpandedSection extends StatefulWidget {
-  final Widget child;
+  final Widget? child;
   bool expand;
   final Function onPressed;
   final Function onPressedFavorite;
@@ -12,12 +12,13 @@ class ExpandedSection extends StatefulWidget {
   final bool isColored;
 
   ExpandedSection({
+    super.key,
     this.expand = false,
     this.child,
-    this.onPressed,
-    this.onPressedFavorite,
-    this.object,
-    this.isColored,
+    required this.onPressed,
+    required this.onPressedFavorite,
+    required this.object,
+    required this.isColored,
   });
 
   @override
@@ -26,8 +27,8 @@ class ExpandedSection extends StatefulWidget {
 
 class _ExpandedSectionState extends State<ExpandedSection>
     with SingleTickerProviderStateMixin {
-  AnimationController expandController;
-  Animation<double> animation;
+  late AnimationController expandController;
+  late Animation<double> animation;
 
   @override
   void initState() {
@@ -51,7 +52,6 @@ class _ExpandedSectionState extends State<ExpandedSection>
   }
 
   void _runExpandCheck() {
-    print('_runExpandCheck');
     if (widget.expand)
       expandController.forward();
     else
@@ -66,7 +66,7 @@ class _ExpandedSectionState extends State<ExpandedSection>
 
   @override
   void dispose() {
-    expandController?.dispose();
+    expandController.dispose();
     super.dispose();
   }
 
@@ -105,9 +105,11 @@ class _ExpandedSectionState extends State<ExpandedSection>
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           SvgPicture.asset('assets/images/arrow.svg',
-                              color: widget.isColored
-                                  ? Colors.white
-                                  : Color(0xff356e6e),
+                              colorFilter: ColorFilter.mode(
+                                  widget.isColored
+                                      ? Colors.white
+                                      : Color(0xff356e6e),
+                                  BlendMode.srcIn),
                               height: 22),
                           const SizedBox(
                             width: 8.0,
@@ -141,8 +143,8 @@ class _ExpandedSectionState extends State<ExpandedSection>
                       height: 0,
                       thickness: 0.3,
                       color: widget.isColored
-                          ? Colors.white.withOpacity(0.5)
-                          : Color(0xff356e6e).withOpacity(0.3),
+                          ? Colors.white.withValues(alpha: 0.5)
+                          : Color(0xff356e6e).withValues(alpha: 0.3),
                     ),
                   ],
                 ),

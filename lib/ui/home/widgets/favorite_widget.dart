@@ -9,8 +9,10 @@ class FavoriteWidget extends StatelessWidget {
   final Function onPressed;
   final Function onDelete;
   const FavoriteWidget(
-      {Key key, this.favoriteModels, this.onPressed, this.onDelete})
-      : super(key: key);
+      {super.key,
+      required this.favoriteModels,
+      required this.onPressed,
+      required this.onDelete});
 
   @override
   Widget build(BuildContext context) {
@@ -35,11 +37,7 @@ class FavoriteWidget extends StatelessWidget {
                 shrinkWrap: true,
                 padding: EdgeInsets.zero,
                 physics: NeverScrollableScrollPhysics(),
-                itemCount: favoriteModels == null ||
-                        favoriteModels.length == null ||
-                        favoriteModels.length == 0
-                    ? 0
-                    : favoriteModels.length,
+                itemCount: favoriteModels.length,
                 itemBuilder: (context, index) {
                   return BuildDoaaWidget(
                     isFavorite: true,

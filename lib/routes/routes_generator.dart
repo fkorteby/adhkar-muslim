@@ -10,11 +10,11 @@ class RouteGenerator {
     switch (settings.name) {
       case Routes.SPLASH_SCREEN:
         return PageTransition(
-            child: SplashScreen(), type: PageTransitionType.rightToLeft);
+            child: const SplashScreen(), type: PageTransitionType.rightToLeft);
 
       case Routes.HOME_SCREEN:
         return PageTransition(
-            child: HomeScreen(), type: PageTransitionType.rightToLeft);
+            child: const HomeScreen(), type: PageTransitionType.rightToLeft);
 
       default:
         return _errorRoute();

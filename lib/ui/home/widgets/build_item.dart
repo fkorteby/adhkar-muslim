@@ -16,17 +16,21 @@ class BuildItem extends StatefulWidget {
   final Function onPressedIndex;
   final Function onPressedFavorite;
   final ParentModel parentModel;
+  // First and last chapter (the book's two parts, Adhkar and Dua) are drawn in the dark
+  // colour. It was `index == 0 || index == 16`, which only fitted the 17 chapters of the
+  // old edition.
+  final bool isPart;
 
-  BuildItem(
-      {Key key,
-      this.object,
-      this.parentName,
-      this.index,
-      this.onPressed,
-      this.onPressedIndex,
-      this.onPressedFavorite,
-      this.parentModel})
-      : super(key: key);
+  const BuildItem(
+      {super.key,
+      required this.object,
+      required this.parentName,
+      required this.index,
+      required this.onPressed,
+      required this.onPressedIndex,
+      required this.onPressedFavorite,
+      required this.parentModel,
+      this.isPart = false});
 
   @override
   _BuildItemState createState() => _BuildItemState();
@@ -49,13 +53,13 @@ class _BuildItemState extends State<BuildItem> {
           padding: EdgeInsets.symmetric(vertical: 11.0, horizontal: 18.0),
           margin: EdgeInsets.symmetric(horizontal: 22.0, vertical: 6.0),
           decoration: BoxDecoration(
-            color: widget.index == 0 || widget.index == 16
-                ? Color(0xff356e6e).withOpacity(1)
+            color: widget.isPart
+                ? Color(0xff356e6e).withValues(alpha: 1)
                 : Colors.white,
             borderRadius: BorderRadius.circular(12.0),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 spreadRadius: 2,
                 blurRadius: 1,
                 offset: Offset(0, 3), // changes position of shadow
@@ -78,9 +82,9 @@ class _BuildItemState extends State<BuildItem> {
                     children: [
                       SvgPicture.asset(
                         'assets/images/star.svg',
-                        color: widget.index == 0 || widget.index == 16
-                            ? Colors.white
-                            : Color(0xff356e6e),
+                        colorFilter: ColorFilter.mode(
+                            widget.isPart ? Colors.white : Color(0xff356e6e),
+                            BlendMode.srcIn),
                         height: 35,
                       ),
                       Text(
@@ -88,7 +92,7 @@ class _BuildItemState extends State<BuildItem> {
                         style: TextStyle(
                           fontSize: 9,
                           fontWeight: FontWeight.bold,
-                          color: widget.index == 0 || widget.index == 16
+                          color: widget.isPart
                               ? Colors.white
                               : Colors.black,
                         ),
@@ -99,7 +103,7 @@ class _BuildItemState extends State<BuildItem> {
                     widget.parentName,
                     textAlign: TextAlign.right,
                     style: TextStyle(
-                        color: widget.index == 0 || widget.index == 16
+                        color: widget.isPart
                             ? Colors.white
                             : Colors.black,
                         fontSize: 14.0,
@@ -108,9 +112,9 @@ class _BuildItemState extends State<BuildItem> {
                   leading: Transform.rotate(
                     angle: _isVisibleIcon ? pi : 0,
                     child: SvgPicture.asset('assets/images/arrow_down.svg',
-                        color: widget.index == 0 || widget.index == 16
-                            ? Colors.white
-                            : Color(0xff356e6e),
+                        colorFilter: ColorFilter.mode(
+                            widget.isPart ? Colors.white : Color(0xff356e6e),
+                            BlendMode.srcIn),
                         height: 12),
                   ),
                 ),
@@ -120,7 +124,7 @@ class _BuildItemState extends State<BuildItem> {
                 visible: widget.parentModel.isExpand,
                 child: ExpandedSection(
                   isColored:
-                      widget.index == 0 || widget.index == 16 ? true : false,
+                      widget.isPart,
                   expand: widget.parentModel.isExpand,
                   object: widget.object,
                   onPressed: (v) {
