@@ -13,8 +13,8 @@ class FirstPage extends StatefulWidget {
   final List<ParentModel> parentModels;
   final Function onPressed;
 
-  const FirstPage({Key key, this.parentModels, this.onPressed})
-      : super(key: key);
+  const FirstPage(
+      {super.key, required this.parentModels, required this.onPressed});
 
   @override
   _FirstPageState createState() => _FirstPageState();
@@ -26,8 +26,8 @@ class _FirstPageState extends State<FirstPage>
   List<Model> favoriteModels = [];
   List<ParentModel> parentModels = [];
   List<GlobalKey> dataListKey = [];
-  ScrollController scrollController;
-  var _bloc;
+  late ScrollController scrollController;
+  HomeBloc? _bloc;
 
   @override
   void initState() {
@@ -38,16 +38,16 @@ class _FirstPageState extends State<FirstPage>
   }
 
   // retrieve parent models
-  initData() {
+  void initData() {
     try {
       parentModels = widget.parentModels;
       parentModels.first.isExpand = true;
     } catch (ex) {
-      print(ex);
+      debugPrint('$ex');
     }
   }
 
-  initController() {
+  void initController() {
     scrollController =
         ScrollController(initialScrollOffset: 0, keepScrollOffset: true);
     scrollController.addListener(() {
@@ -61,7 +61,7 @@ class _FirstPageState extends State<FirstPage>
 
   void populateListKey() {
     dataListKey = [];
-    for (var s in parentModels) {
+    for (var _ in parentModels) {
       dataListKey.add(GlobalKey());
     }
   }
@@ -82,12 +82,14 @@ class _FirstPageState extends State<FirstPage>
 
   @override
   void dispose() {
-    scrollController?.dispose();
+    scrollController.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) {
+    super.build(context);
+    return Scaffold(
         body: BlocProvider<HomeBloc>(
           create: (context) =>
               HomeBloc()..add(GetFavoriteItems(context, parentModels)),
@@ -115,9 +117,9 @@ class _FirstPageState extends State<FirstPage>
 
               if (state is Failed) {
                 // show SnackBar
-                Scaffold.of(context).showSnackBar(
+                ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    backgroundColor: Colors.red.withOpacity(0.4),
+                    backgroundColor: Colors.red.withValues(alpha: 0.4),
                     content: Text(state.msg),
                   ),
                 );
@@ -141,9 +143,8 @@ class _FirstPageState extends State<FirstPage>
                               },
                               onDelete: (model) {
                                 // delete favorite item from database
-                                if (_bloc == null)
-                                  _bloc = BlocProvider.of<HomeBloc>(context);
-                                _bloc.add(
+                                _bloc ??= BlocProvider.of<HomeBloc>(context);
+                                _bloc!.add(
                                     DeleteItem(context, model, parentModels));
                                 // delete favorite item from list
                                 favoriteModels.remove(model);
@@ -166,21 +167,23 @@ class _FirstPageState extends State<FirstPage>
                                   parentName: parentModels[index].name,
                                   parentModel: parentModels[index],
                                   index: index,
+                                  isPart: index == 0 ||
+                                      index == parentModels.length - 1,
                                   onPressed: (object) {
                                     widget.onPressed(object);
                                   },
                                   onPressedIndex: (x) =>
                                       onPressedItem(x, index),
                                   onPressedFavorite: (object, b) {
-                                    if (_bloc == null)
-                                      _bloc =
-                                          BlocProvider.of<HomeBloc>(context);
-                                    if (!b)
-                                      _bloc.add(InsertNewItem(
+                                    _bloc ??=
+                                        BlocProvider.of<HomeBloc>(context);
+                                    if (!b) {
+                                      _bloc!.add(InsertNewItem(
                                           context, object, parentModels));
-                                    else
-                                      _bloc.add(DeleteItem(
+                                    } else {
+                                      _bloc!.add(DeleteItem(
                                           context, object, parentModels));
+                                    }
                                   },
                                 );
                               },
@@ -208,6 +211,7 @@ class _FirstPageState extends State<FirstPage>
           ),
         ),
       );
+  }
 
   @override
   bool get wantKeepAlive => true;
@@ -233,19 +237,25 @@ class _FirstPageState extends State<FirstPage>
       setState(() {
         parentModels[index].isExpand = true;
       });
-      print(ex);
+      debugPrint('$ex');
     }
 
-    WidgetsBinding.instance.addPostFrameCallback((_) =>
-        Scrollable.ensureVisible(dataListKey[_currentIndex].currentContext));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = dataListKey[_currentIndex].currentContext;
+      if (ctx != null) Scrollable.ensureVisible(ctx);
+    });
   }
 }
 
-void _launchURL(_url) async {
-  if (!await launch(_url)) throw 'Could not launch $_url';
+void _launchURL(String url) async {
+  // url_launcher 6: launch() -> launchUrl(); opens the browser like before.
+  if (!await launchUrl(Uri.parse(url),
+      mode: LaunchMode.externalApplication)) {
+    throw 'Could not launch $url';
+  }
 }
 
-_buildHeader() => SliverAppBar(
+Widget _buildHeader() => SliverAppBar(
       expandedHeight: 170,
       pinned: true,
       floating: true,
@@ -299,7 +309,7 @@ _buildHeader() => SliverAppBar(
       }),
     );
 
-_buildFooter() => SliverToBoxAdapter(
+Widget _buildFooter() => SliverToBoxAdapter(
       child: Align(
         alignment: Alignment.center,
         child: RichText(
@@ -339,7 +349,7 @@ _buildFooter() => SliverToBoxAdapter(
       ),
     );
 
-_buildLoading() => SliverToBoxAdapter(
+Widget _buildLoading() => SliverToBoxAdapter(
       child: Center(
         child: Padding(
           padding: EdgeInsets.only(top: 8.0, bottom: 8.0),

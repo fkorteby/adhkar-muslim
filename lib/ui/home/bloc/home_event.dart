@@ -7,7 +7,7 @@ abstract class HomeEvent {
 class GetData extends HomeEvent {
   final BuildContext context;
 
-  GetData({@required this.context});
+  GetData({required this.context});
 }
 
 class GetFavoriteItems extends HomeEvent {

@@ -12,14 +12,14 @@ class Success extends HomeState {
   final List<ParentModel> parentModels;
 
   Success({
-    this.parentModels,
+    required this.parentModels,
   });
 }
 
 class Failed extends HomeState {
   final String msg;
 
-  Failed({this.msg});
+  Failed({required this.msg});
 }
 
 class GetFavoriteItemsSuccess extends HomeState {

@@ -6,7 +6,7 @@ import 'package:flutter_svg/svg.dart';
 
 class BuildDoaaWidget extends StatefulWidget {
   final Model object;
-  final Function onPressedFavorite;
+  final Function? onPressedFavorite;
   final int index;
   final Function onPressed;
   final Function onRemovePressed;
@@ -14,15 +14,15 @@ class BuildDoaaWidget extends StatefulWidget {
   final bool isFavorite;
 
   const BuildDoaaWidget({
-    Key key,
-    this.object,
+    super.key,
+    required this.object,
     this.onPressedFavorite,
-    this.index,
-    this.onPressed,
-    this.onRemovePressed,
-    this.listSize,
-    this.isFavorite,
-  }) : super(key: key);
+    required this.index,
+    required this.onPressed,
+    required this.onRemovePressed,
+    required this.listSize,
+    required this.isFavorite,
+  });
 
   @override
   _BuildDoaaWidgetState createState() => _BuildDoaaWidgetState();
@@ -42,7 +42,7 @@ class _BuildDoaaWidgetState extends State<BuildDoaaWidget> {
           borderRadius: BorderRadius.circular(12.0),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               spreadRadius: 2,
               blurRadius: 1,
               offset: Offset(0, 3), // changes position of shadow
@@ -59,16 +59,17 @@ class _BuildDoaaWidgetState extends State<BuildDoaaWidget> {
                   textAlign: TextAlign.right,
                   style: TextStyle(color: Colors.black, fontSize: 14.0),
                 ),
-                trailing: SvgPicture.asset(
+                trailing: Image.asset(
                   'assets/images/star_yellow.png',
-                  color: Color(0xff356e6e),
                   height: 35,
                 ),
                 leading: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     SvgPicture.asset('assets/images/arrow.svg',
-                        color: Color(0xff356e6e).withOpacity(0.4), height: 22),
+                        colorFilter: ColorFilter.mode(
+                            Color(0xff356e6e).withValues(alpha: 0.4), BlendMode.srcIn),
+                        height: 22),
                   ],
                 ),
               )
@@ -108,7 +109,9 @@ class _BuildDoaaWidgetState extends State<BuildDoaaWidget> {
                       style: TextStyle(color: Colors.black, fontSize: 14.0),
                     ),
                     leading: SvgPicture.asset('assets/images/arrow.svg',
-                        color: Color(0xff356e6e).withOpacity(0.4), height: 22),
+                        colorFilter: ColorFilter.mode(
+                            Color(0xff356e6e).withValues(alpha: 0.4), BlendMode.srcIn),
+                        height: 22),
                   ),
                 ),
               ),

@@ -7,7 +7,7 @@ import 'package:sqflite/sqflite.dart';
 import '../models/model.dart';
 
 class DbHelper {
-  static Database _db;
+  static Database? _db;
   static const String id = 'id';
   static const String name = 'name';
   static const String page = 'page';
@@ -17,19 +17,19 @@ class DbHelper {
   static final DbHelper instance = DbHelper._privateConstructor();
 
   Future<Database> get db async {
-    if (_db != null) return _db;
+    if (_db != null) return _db!;
     _db = await initDb();
-    return _db;
+    return _db!;
   }
 
-  initDb() async {
+  Future<Database> initDb() async {
     Directory directory = await getApplicationDocumentsDirectory();
     String path = join(directory.path, DB_NAME);
     var db = await openDatabase(path, version: 1, onCreate: _onCreate);
     return db;
   }
 
-  _onCreate(Database db, int version) async {
+  Future<void> _onCreate(Database db, int version) async {
     await db.execute(
         "CREATE TABLE $TABLE ($id INTEGER PRIMARY KEY AUTOINCREMENT, $name TEXT, $page INTEGER)");
   }
@@ -42,7 +42,8 @@ class DbHelper {
 
   Future<List<Model>> getAllFavoritesModels() async {
     var dbClient = await db;
-    List<Map> maps = await dbClient.query(TABLE, columns: [id, name, page]);
+    List<Map<String, dynamic>> maps =
+        await dbClient.query(TABLE, columns: [id, name, page]);
     List<Model> models = [];
     if (maps.length > 0) {
       for (var map in maps) {
@@ -52,7 +53,7 @@ class DbHelper {
     return models;
   }
 
-  Future<int> delete(int id) async {
+  Future<int> delete(int? id) async {
     var dbClient = await db;
     return await dbClient.delete(TABLE, where: 'id = ?', whereArgs: [id]);
   }

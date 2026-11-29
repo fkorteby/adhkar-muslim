@@ -11,4 +11,4 @@
 
 ## Credits
 
-- [Syncfusion flutter pdfviewer](https://pub.dev/packages/syncfusion_flutter_pdfviewer)
+- [pdfrx](https://pub.dev/packages/pdfrx) (PDF viewer, PDFium)
