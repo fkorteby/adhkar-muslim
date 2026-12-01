@@ -3,7 +3,7 @@
 How the app works by design. Keep it in line with the code: a change to how something works
 updates its story here in the same branch.
 
-App: Flutter (Android; an iOS folder exists but is not built or tested here). One book, shipped
+App: Flutter (Android, and iOS checked on the simulator - iPhone with a Dynamic Island). One book, shipped
 as a PDF in the app: `assets/adhkar.pdf` ("مختصر أذكار المسلم من صحيح البخاري ومسلم"), and its
 table of contents `assets/data.json`, generated from the PDF by `tool/pdf_toc/generate_data_json.py`.
 
@@ -16,6 +16,9 @@ table of contents `assets/data.json`, generated from the PDF by `tool/pdf_toc/ge
   of `data.json` with its number in Arabic digits. The first chapter is open at start; tapping a
   chapter opens it and closes the one that was open. The first and the last chapter (the book's
   two parts: الذكر and الدعاء) are drawn in the dark green colour, the others white.
+- **Story**: scrolling down shrinks the header to one line "أذكار المسلم من صحيح البخاري و مسلم",
+  fully visible under the status bar on every phone (notch / Dynamic Island included: the switch to
+  the one-line title is measured without the status bar).
 - **Story**: tapping an entry opens the PDF at that entry's page (`page` in data.json = PDF page
   number, the same as the printed page number of this book).
 - **Story**: footer "برمجة وإعداد البصمات الذكية لتقنية المعلومات" - the Smart Prints name opens
