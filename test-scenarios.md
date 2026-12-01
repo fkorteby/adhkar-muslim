@@ -3,8 +3,9 @@
 Every flow a user can reach, normal path first, then the edge cases. Each scenario says what must
 be true and its re-check (leave and come back, or restart, then read it again).
 
-Run rules: Android only (debug or release APK), on a phone-size emulator or phone. No server, no
-account, no money. "Isolated test" = the scenarios the change touches (table below); "full test" =
+Run rules: Android (debug or release APK) on a phone-size emulator or phone, and iOS on the
+simulator (an iPhone with a Dynamic Island: its status bar is ~60pt, Android's ~25-50). No server,
+no account, no money. "Isolated test" = the scenarios the change touches (table below); "full test" =
 all of them in order.
 
 ## What each area touches
@@ -22,6 +23,8 @@ all of them in order.
 1. **App starts** - cover for ~3 s, then the index; no crash in logcat. Re-check: kill and start again.
 2. **Index lists the book** - header, chapter cards numbered ١..١٨ in the order of data.json, first
    chapter open, first and last cards dark. Re-check: scroll to the end, the footer is there.
+   Scroll down: the header shrinks to ONE line "أذكار المسلم من صحيح البخاري و مسلم", fully under the
+   status bar (on iOS nothing hidden behind the Dynamic Island); scroll back up: the big title again.
 3. **Open a chapter** - tap a closed chapter: it opens and the open one closes; tap it again: it closes.
 4. **Entry opens its page** - tap an entry: the PDF opens on data.json's page and that page shows the
    entry's heading. Check the first entry (فضل الذكر, p5), a middle one, the last one (p152), and the
@@ -41,5 +44,9 @@ all of them in order.
    `Choreographer: Skipped N frames` above a few frames, no FATAL / ANR; memory stays flat.
 
 ## Run log (newest first)
+
+- 2026-12-01 - Bug/adhkar-ios-header (first iOS run, iPhone 17 Pro simulator iOS 26): scenarios 1-5,
+  7, 8 passed on iOS (6 has no iOS equivalent: no back button); fixed the collapsed header title
+  hidden under the Dynamic Island. Android re-checked for scenario 2 after the fix.
 
 - 2026-11-29 - chat-2026-11-29-adhkar-app (upgrade + edition 29-01-1447): see the worker report.

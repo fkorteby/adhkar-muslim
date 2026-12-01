@@ -263,7 +263,10 @@ Widget _buildHeader() => SliverAppBar(
       backgroundColor: Color(0xff356e6e),
       flexibleSpace: LayoutBuilder(
           builder: (BuildContext context, BoxConstraints constraints) {
-        var top = constraints.biggest.height;
+        // header height without the status bar: on an iPhone with a notch / Dynamic Island the
+        // status bar alone is ~60pt, so the collapsed bar never got under 100 and kept the big
+        // two-line title, pushed up under the island.
+        var top = constraints.biggest.height - MediaQuery.paddingOf(context).top;
         return FlexibleSpaceBar(
           centerTitle: true,
           title: Align(
